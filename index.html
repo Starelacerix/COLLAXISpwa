@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#7B4BFF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Collaxis" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="ICON-192x192.png" />
+<title>Collaxis — Astrology Interpretation Trainer</title>
+<style>
+:root{
+  --bg:#160d2c;--bg2:#261555;--card:rgba(255,247,255,.105);--card2:rgba(255,247,255,.16);
+  --text:#fff7ec;--muted:rgba(255,247,236,.72);--faint:rgba(255,247,236,.5);
+  --line:rgba(255,230,255,.22);--primary:#ffd08f;--secondary:#ff8fcf;--accent:#a98cff;
+  --good:#c7ffd4;--bad:#ff9ba6;--shadow:0 24px 80px rgba(8,4,22,.44);
+  --font:ui-rounded,"SF Pro Rounded",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:var(--font);background:
+radial-gradient(circle at 18% 7%,rgba(255,143,207,.22),transparent 32rem),
+radial-gradient(circle at 85% 10%,rgba(169,140,255,.34),transparent 28rem),
+radial-gradient(circle at 45% 94%,rgba(255,208,143,.15),transparent 31rem),
+linear-gradient(135deg,#120a27 0%,#25165a 50%,#6d3dc2 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.82) 0 1px,transparent 1.4px),radial-gradient(circle,rgba(255,208,243,.75) 0 1px,transparent 1.7px);background-size:48px 48px,81px 81px;background-position:8px 12px,27px 31px;opacity:.16;mask-image:linear-gradient(to bottom,#000,transparent 88%)}
+button,input,select,textarea{font:inherit}button{border:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{width:min(1180px,calc(100% - 28px));margin:auto;padding:18px 0 44px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:36px;padding:20px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),radial-gradient(circle at 20% 10%,rgba(255,208,143,.2),transparent 22rem),radial-gradient(circle at 85% 15%,rgba(255,143,207,.17),transparent 24rem);box-shadow:var(--shadow);backdrop-filter:blur(22px)}
+.hero:after{content:"";position:absolute;width:430px;height:430px;border-radius:50%;right:-170px;top:-160px;background:radial-gradient(circle,rgba(255,208,143,.18),transparent 68%);border:1px solid rgba(255,255,255,.08)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}.brand img.icon{width:62px;height:62px;border-radius:19px;box-shadow:0 8px 26px rgba(255,143,207,.26);border:1px solid rgba(255,255,255,.26)}
+.logo-img{display:block;width:min(390px,58vw);height:auto;filter:drop-shadow(0 8px 22px rgba(255,143,207,.22))}
+.logo-wrap p{margin:2px 0 0;color:var(--muted);font-size:.95rem}.install{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.23);border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.1);box-shadow:0 12px 36px rgba(0,0,0,.18)}.install[hidden]{display:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:stretch;margin-top:18px}
+.eyebrow{color:var(--primary);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:900;margin-bottom:12px}.hero h1{margin:0;font-size:clamp(2.15rem,7vw,5.1rem);line-height:.9;letter-spacing:-.055em}.hero h1 span{color:transparent;background:linear-gradient(90deg,#fff7ec,#ffd08f,#ff8fcf);background-clip:text;-webkit-background-clip:text}
+.hero p{color:var(--muted);line-height:1.65}.hero-copy>p{font-size:clamp(1rem,2vw,1.16rem);max-width:68ch}.hero-card,.card{border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055));box-shadow:0 18px 55px rgba(0,0,0,.18);backdrop-filter:blur(20px)}
+.hero-card{padding:18px}.formula{border-radius:22px;border:1px solid rgba(255,255,255,.18);padding:14px;background:rgba(255,255,255,.08);margin-top:12px}.formula b{color:var(--primary)}
+.orbit{position:relative;height:180px;border-radius:28px;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,.04));overflow:hidden;border:1px solid rgba(255,255,255,.13)}
+.orbit:before{content:"";position:absolute;inset:30px;border:2px solid rgba(255,208,143,.72);border-radius:50%;box-shadow:0 0 25px rgba(255,143,207,.22)}.orbit:after{content:"✦";position:absolute;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff7ec,#ffd08f 45%,#ff8fcf);font-size:2.2rem;box-shadow:0 0 34px rgba(255,143,207,.55)}
+.orbit span{position:absolute;inset:50% 10%;height:2px;background:rgba(255,247,236,.78);box-shadow:0 0 18px rgba(255,255,255,.35)}.orbit span:nth-child(1){rotate:0deg}.orbit span:nth-child(2){rotate:45deg}.orbit span:nth-child(3){rotate:90deg}.orbit span:nth-child(4){rotate:135deg}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:6px 0 12px;scrollbar-width:none;backdrop-filter:blur(16px)}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;padding:11px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.09);color:var(--muted);transition:.2s}.tab.active{color:#201034;background:linear-gradient(135deg,#fff7ec,#ffd08f);border-color:transparent;box-shadow:0 10px 28px rgba(255,208,143,.22);font-weight:900}
+.view{display:none}.view.active{display:block}.grid{display:grid;gap:16px}.two{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:18px}.card h2,.card h3,.card h4{margin:0 0 10px;letter-spacing:-.02em}.card h2{font-size:2rem}.card h3{font-size:1.45rem}.card p{color:var(--muted);line-height:1.62}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}.section-title p{margin:0;color:var(--muted);max-width:70ch}
+label{display:grid;gap:7px;color:var(--muted);font-size:.92rem}.control-grid{display:grid;gap:12px}select,input,textarea{width:100%;color:var(--text);border:1px solid rgba(255,255,255,.19);border-radius:16px;background:rgba(255,255,255,.09);padding:13px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}select option{color:#1d1238;background:#fff7ec}textarea{min-height:128px;resize:vertical;line-height:1.55}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;padding:11px 15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);transition:.16s}.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.16)}.btn.primary{background:linear-gradient(135deg,#fff7ec,#ffd08f 48%,#ffb0df);color:#241239;border-color:transparent;font-weight:900}.btn.danger{background:rgba(255,155,166,.14);border-color:rgba(255,155,166,.35)}.btn.ghost{background:transparent}
+.result{display:grid;gap:12px}.result-title{display:flex;align-items:start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}.result-title h3{font-size:clamp(1.4rem,3vw,2.3rem);margin:0}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.19);border-radius:999px;padding:7px 10px;color:var(--muted);background:rgba(255,255,255,.08);font-size:.84rem}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);color:var(--muted);font-size:.87rem}
+.block{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px;background:rgba(0,0,0,.12)}.block h4{color:var(--primary);margin-bottom:7px}.block p{margin:0}.library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.symbol-card{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:14px;background:radial-gradient(circle at 30% 0%,rgba(255,208,143,.11),transparent 12rem),rgba(255,255,255,.07);min-height:172px}.symbol-card .glyph{font-size:2rem;color:var(--primary);text-shadow:0 0 20px rgba(255,208,143,.3)}.symbol-card h4{font-size:1.05rem;margin:8px 0 6px}.symbol-card p{font-size:.92rem;margin:0}.symbol-card small{display:block;margin-top:8px;color:var(--faint);line-height:1.4}
+.trainer-step{display:none}.trainer-step.active{display:grid;gap:13px}.progress{height:10px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}.progress span{display:block;height:100%;width:20%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));transition:.25s}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{text-align:left;padding:13px;border-radius:18px;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.16);color:var(--muted)}.choice.correct{border-color:rgba(199,255,212,.75);background:rgba(199,255,212,.12);color:var(--good)}.choice.wrong{border-color:rgba(255,155,166,.6);background:rgba(255,155,166,.11);color:var(--bad)}
+.saved-list{display:grid;gap:12px}.relic{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:14px;background:rgba(255,255,255,.07)}.relic-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}.relic h4{margin:0}.relic p{margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:99;max-width:min(520px,calc(100% - 28px));padding:12px 16px;border-radius:999px;background:rgba(28,14,50,.88);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
+dialog{width:min(760px,calc(100% - 26px));border:1px solid var(--line);border-radius:28px;padding:0;color:var(--text);background:linear-gradient(145deg,rgba(35,20,74,.96),rgba(20,11,40,.96));box-shadow:0 35px 110px rgba(0,0,0,.58);backdrop-filter:blur(22px)}dialog::backdrop{background:rgba(5,3,12,.62);backdrop-filter:blur(8px)}.modal-body{padding:20px}.modal-top{display:flex;justify-content:space-between;gap:16px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.close{width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.mini{font-size:.85rem;color:var(--faint)}
+@media(max-width:900px){.hero-grid,.two,.three{grid-template-columns:1fr}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.install{display:none}.topbar{align-items:start}.logo-img{width:min(330px,60vw)}}@media(max-width:560px){.app{width:min(100% - 18px,1180px);padding-top:9px}.hero{border-radius:28px;padding:14px}.brand img.icon{width:50px;height:50px;border-radius:15px}.logo-img{width:min(250px,62vw)}.hero h1{font-size:2.25rem}.card,.hero-card{padding:14px;border-radius:24px}.library-grid,.choice-grid{grid-template-columns:1fr}.result-title{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="topbar">
+    <div class="brand">
+      <img class="icon" src="ICON-192x192.png" alt="Collaxis icon">
+      <div class="logo-wrap">
+        <img class="logo-img" src="LOGO-COLLAXIS.png" alt="COLLAXIS">
+        <p>Astrology interpretation trainer.</p>
+      </div>
+    </div>
+    <button class="install" id="installBtn" hidden>Install App ✦</button>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Celestial Decoder · Single-page PWA</div>
+      <h1>Learn how meanings are <span>made.</span></h1>
+      <p>Collaxis teaches astrology as symbolic translation: planet as function, sign as style, house as stage, and aspect as relationship. It is organized into separate tabs so the main page stays clear instead of becoming a giant pile of everything.</p>
+      <div class="btn-row">
+        <button class="btn primary" data-jump="forge">Decode a Placement</button>
+        <button class="btn" data-jump="trainer">Use Trainer</button>
+        <button class="btn ghost" data-jump="learn">Open Library</button>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="formula"><b>Core formula:</b><br>Planet = function · Sign = style · House = stage · Aspect = relationship.</div>
+      <div class="chips"><span class="chip">Why button</span><span class="chip">Practice deck</span><span class="chip">Saved relics</span><span class="chip">Offline-ready</span></div>
+    </aside>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main tabs">
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="learn">Learn</button>
+  <button class="tab" data-tab="forge">Forge</button>
+  <button class="tab" data-tab="trainer">Trainer</button>
+  <button class="tab" data-tab="aspects">Aspects</button>
+  <button class="tab" data-tab="practice">Practice</button>
+  <button class="tab" data-tab="weights">Weights</button>
+  <button class="tab" data-tab="relics">Relics</button>
+  <button class="tab" data-tab="oracle">Oracle</button>
+</nav>
+
+<main>
+<section class="view active" id="home">
+  <div class="grid three">
+    <article class="card"><h3>Daily Decoder</h3><p id="dailyPrompt">Loading...</p><div class="btn-row"><button class="btn primary" id="dailyForgeBtn">Decode Today</button><button class="btn" id="newDailyBtn">New Drill</button></div></article>
+    <article class="card"><h3>Decoder Rules</h3><p><b>Planet</b> is the verb. <b>Sign</b> is the weather. <b>House</b> is the room. <b>Aspect</b> is the relationship between energies.</p><div class="chips"><span class="chip">Verb</span><span class="chip">Weather</span><span class="chip">Room</span><span class="chip">Tension line</span></div></article>
+    <article class="card"><h3>Your Archive</h3><p><span id="relicCount">0</span> saved relics. Save interpretations, notes, and confusing symbols until they become usable language.</p><div class="btn-row"><button class="btn" data-jump="relics">View Relics</button></div></article>
+  </div>
+</section>
+
+<section class="view" id="learn">
+  <div class="section-title"><div><h2>Symbol Library</h2><p>Individual symbol cards grouped by type. Use this as a learning cabinet, not a wall of random definitions.</p></div></div>
+  <div class="card"><div class="btn-row" style="margin-top:0"><button class="btn primary library-filter" data-filter="signs">Signs</button><button class="btn library-filter" data-filter="planets">Planets</button><button class="btn library-filter" data-filter="houses">Houses</button><button class="btn library-filter" data-filter="aspects">Aspects</button></div></div>
+  <div class="library-grid" id="libraryGrid"></div>
+</section>
+
+<section class="view" id="forge">
+  <div class="grid two">
+    <section class="card"><h3>Placement Forge</h3><p>Choose planet, sign, and house. The result shows the literal scaffold, interpretation, why-logic, shadow, gift, symbol, and practice question.</p>
+      <div class="control-grid">
+        <label>Planet<select id="planetSelect"></select></label>
+        <label>Sign<select id="signSelect"></select></label>
+        <label>House<select id="houseSelect"></select></label>
+        <label>Mode<select id="modeSelect"><option value="plain">Plain</option><option value="beginner">Beginner</option><option value="psychological">Psychological</option><option value="poetic">Poetic</option><option value="character">Character</option><option value="journal">Journal</option></select></label>
+      </div>
+      <div class="btn-row"><button class="btn primary" id="forgeBtn">Decode Placement</button><button class="btn" id="whyBtn">Why?</button><button class="btn" id="saveForgeBtn">Save Relic</button></div>
+    </section>
+    <section class="card result" id="forgeResult"></section>
+  </div>
+</section>
+
+<section class="view" id="trainer">
+  <div class="grid two">
+    <section class="card"><h3>Interpretation Trainer</h3><p>You write first. Collaxis reveals the scaffold after.</p><div class="progress"><span id="trainerProgress"></span></div>
+      <div class="trainer-step active" data-step="0"><h4>1. Choose placement</h4><div class="control-grid"><label>Planet<select id="trainPlanet"></select></label><label>Sign<select id="trainSign"></select></label><label>House<select id="trainHouse"></select></label></div></div>
+      <div class="trainer-step" data-step="1"><h4>2. Translate each piece</h4><textarea id="trainerPieces" placeholder="Planet = ... Sign = ... House = ..."></textarea></div>
+      <div class="trainer-step" data-step="2"><h4>3. Fuse into one sentence</h4><textarea id="trainerSentence" placeholder="This may describe..."></textarea></div>
+      <div class="trainer-step" data-step="3"><h4>4. Add shadow and gift</h4><textarea id="trainerShadowGift" placeholder="Shadow: ... Gift: ..."></textarea></div>
+      <div class="trainer-step" data-step="4"><h4>5. Compare</h4><p>Reveal the model and refine your version.</p></div>
+      <div class="btn-row"><button class="btn" id="trainerBack">Back</button><button class="btn primary" id="trainerNext">Next</button><button class="btn" id="trainerReveal">Reveal Model</button><button class="btn" id="trainerSave">Save Practice</button></div>
+    </section>
+    <section class="card result" id="trainerResult"><h3>Trainer Output</h3><p>Build your interpretation first, then reveal the model answer.</p></section>
+  </div>
+</section>
+
+<section class="view" id="aspects">
+  <div class="grid two">
+    <section class="card"><h3>Aspect Mirror</h3><p>Decode the relationship between two planetary functions.</p><div class="control-grid"><label>Planet A<select id="aspectPlanetA"></select></label><label>Aspect<select id="aspectSelect"></select></label><label>Planet B<select id="aspectPlanetB"></select></label></div><div class="btn-row"><button class="btn primary" id="aspectBtn">Decode Aspect</button><button class="btn" id="saveAspectBtn">Save Aspect</button></div></section>
+    <section class="card result" id="aspectResult"></section>
+  </div>
+</section>
+
+<section class="view" id="practice">
+  <div class="grid two">
+    <section class="card"><h3>Practice Deck</h3><p>Short drills for symbol recognition.</p><div class="block"><h4 id="practiceQuestion">Question</h4><p id="practiceHint">Choose an answer.</p></div><div class="choice-grid" id="practiceChoices"></div><div class="btn-row"><button class="btn primary" id="newCardBtn">New Card</button></div></section>
+    <section class="card"><h3>Score</h3><p><b id="scoreText">0 / 0</b></p><p id="practiceExplain">Answer a card to see the teaching note.</p></section>
+  </div>
+</section>
+
+<section class="view" id="weights">
+  <div class="card"><h2>Chart Weights</h2><p>Read charts by signal strength. Not every placement is equally loud.</p><div class="grid three">
+    <div class="block"><h4>Sun / Moon / Rising</h4><p>Core identity, emotional system, and interface with life.</p></div>
+    <div class="block"><h4>Chart Ruler</h4><p>The planet ruling the rising sign acts like a steering force.</p></div>
+    <div class="block"><h4>Angular Planets</h4><p>Planets in 1st, 4th, 7th, and 10th tend to show clearly.</p></div>
+    <div class="block"><h4>Stelliums</h4><p>Three or more planets concentrate a theme.</p></div>
+    <div class="block"><h4>Tight Aspects</h4><p>Closer aspects often speak louder.</p></div>
+    <div class="block"><h4>Repeating Patterns</h4><p>Repeated signs, houses, elements, or modalities become chart atmosphere.</p></div>
+  </div></div>
+</section>
+
+<section class="view" id="relics">
+  <div class="section-title"><div><h2>Saved Relics</h2><p>Your personal astrology notebook.</p></div><button class="btn danger" id="clearRelicsBtn">Clear All</button></div>
+  <div class="saved-list" id="savedList"></div>
+</section>
+
+<section class="view" id="oracle">
+  <div class="grid two">
+    <section class="card"><h3>Oracle Settings</h3><p>Optional OpenRouter expansion. The app works without it.</p><div class="control-grid"><label>API Key<input id="apiKey" type="password" placeholder="sk-or-v1-..."></label><label>Model<input id="modelName" value="google/gemini-flash-1.5"></label></div><div class="btn-row"><button class="btn primary" id="saveOracleBtn">Save Locally</button><button class="btn" id="clearOracleBtn">Clear Key</button></div><p class="mini">Keys stay in this browser’s localStorage.</p></section>
+    <section class="card"><h3>Oracle Expand</h3><p>Use after generating a reading. AI expands with teaching logic.</p><div class="btn-row"><button class="btn primary" id="oracleExpandBtn">Expand Current Reading</button></div><div class="block" style="margin-top:12px"><h4>Response</h4><p id="oracleOutput">No response yet.</p></div></section>
+  </div>
+</section>
+</main>
+</div>
+
+<dialog id="whyDialog"><div class="modal-body"><div class="modal-top"><div><h3>Why this interpretation works</h3><p class="mini">The scaffold behind the meaning.</p></div><button class="close" id="closeWhy">×</button></div><div id="whyContent"></div></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const DB={
+signs:[
+{name:"Aries",glyph:"♈",element:"Fire",modality:"Cardinal",style:"direct, fast, fiery, brave, self-starting",verb:"ignites",shadow:"rushing, defensiveness, impatience",gift:"courage and initiation",texture:"matchstick, blade, first spark"},
+{name:"Taurus",glyph:"♉",element:"Earth",modality:"Fixed",style:"steady, sensual, patient, grounded, resistant",verb:"anchors",shadow:"stagnation, possessiveness, stubbornness",gift:"stability and devotion",texture:"velvet soil, warm bread, carved stone"},
+{name:"Gemini",glyph:"♊",element:"Air",modality:"Mutable",style:"curious, verbal, quick, connective, changeable",verb:"translates",shadow:"scattering, overtalking, nervous splitting",gift:"wit and mental agility",texture:"paper wings, twin bells, electric thread"},
+{name:"Cancer",glyph:"♋",element:"Water",modality:"Cardinal",style:"protective, emotional, private, nurturing, memory-rich",verb:"shelters",shadow:"mood armor, clinging, indirectness",gift:"emotional care and intuition",texture:"moon milk, shells, ancestral water"},
+{name:"Leo",glyph:"♌",element:"Fire",modality:"Fixed",style:"expressive, radiant, proud, theatrical, heart-led",verb:"illuminates",shadow:"ego drama, attention hunger, pride",gift:"warmth and creative confidence",texture:"gold velvet, spotlight, lion mane"},
+{name:"Virgo",glyph:"♍",element:"Earth",modality:"Mutable",style:"precise, helpful, analytical, refining, ritualistic",verb:"refines",shadow:"criticism, anxiety, over-fixing",gift:"discernment and craft",texture:"clean linen, tiny tools, sacred desk"},
+{name:"Libra",glyph:"♎",element:"Air",modality:"Cardinal",style:"relational, aesthetic, diplomatic, balanced, strategic",verb:"harmonizes",shadow:"people-pleasing, indecision, hidden resentment",gift:"beauty and social intelligence",texture:"mirrors, silk ribbon, polished scales"},
+{name:"Scorpio",glyph:"♏",element:"Water",modality:"Fixed",style:"intense, private, loyal, investigative, transformative",verb:"penetrates",shadow:"control, suspicion, emotional extremes",gift:"depth and healing truth",texture:"black glass, locked water, venom velvet"},
+{name:"Sagittarius",glyph:"♐",element:"Fire",modality:"Mutable",style:"expansive, honest, restless, philosophical, adventurous",verb:"quests",shadow:"recklessness, preaching, avoidance of detail",gift:"vision and meaning",texture:"arrow sparks, open roads, sky fire"},
+{name:"Capricorn",glyph:"♑",element:"Earth",modality:"Cardinal",style:"structured, ambitious, realistic, disciplined, enduring",verb:"builds",shadow:"coldness, fear, over-control",gift:"mastery and resilience",texture:"mountain bone, iron clock, winter crown"},
+{name:"Aquarius",glyph:"♒",element:"Air",modality:"Fixed",style:"inventive, detached, future-minded, social, unusual",verb:"liberates",shadow:"distance, contrarianism, emotional frost",gift:"innovation and perspective",texture:"blue lightning, signal towers, strange glass"},
+{name:"Pisces",glyph:"♓",element:"Water",modality:"Mutable",style:"dreamy, porous, compassionate, imaginative, spiritual",verb:"dissolves",shadow:"escapism, confusion, martyrdom",gift:"empathy and imagination",texture:"mist chapel, ocean veil, dissolving ink"}
+],
+planets:[
+{name:"Sun",glyph:"☉",function:"identity, vitality, purpose, creative life force",verb:"shines",question:"How does the self become visible?",shadow:"ego fixation or dimmed confidence",gift:"radiant selfhood"},
+{name:"Moon",glyph:"☾",function:"emotional need, instinct, memory, safety, reaction",verb:"responds",question:"What makes the inner self feel safe?",shadow:"reactivity or emotional looping",gift:"inner wisdom and care"},
+{name:"Mercury",glyph:"☿",function:"thought, speech, learning, perception, messages",verb:"translates",question:"How does the mind move?",shadow:"distortion or overthinking",gift:"clear language and perception"},
+{name:"Venus",glyph:"♀",function:"love, beauty, attraction, values, pleasure",verb:"attracts",question:"What feels desirable or valuable?",shadow:"vanity, avoidance, unhealthy attachment",gift:"taste, harmony, connection"},
+{name:"Mars",glyph:"♂",function:"action, anger, desire, pursuit, courage",verb:"acts",question:"How does energy go after what it wants?",shadow:"aggression or blocked drive",gift:"bravery and agency"},
+{name:"Jupiter",glyph:"♃",function:"growth, belief, luck, wisdom, expansion",verb:"expands",question:"Where does life seek more?",shadow:"excess or overconfidence",gift:"faith, generosity, vision"},
+{name:"Saturn",glyph:"♄",function:"structure, limits, discipline, fear, maturity",verb:"contains",question:"Where does life demand responsibility?",shadow:"restriction or harsh self-judgment",gift:"mastery and endurance"},
+{name:"Uranus",glyph:"♅",function:"change, rebellion, invention, disruption, awakening",verb:"ruptures",question:"Where does life need freedom?",shadow:"instability or detachment",gift:"liberation and originality"},
+{name:"Neptune",glyph:"♆",function:"dream, spirituality, illusion, art, dissolution",verb:"enchants",question:"Where does reality soften?",shadow:"confusion or escapism",gift:"imagination and compassion"},
+{name:"Pluto",glyph:"♇",function:"power, transformation, obsession, death/rebirth",verb:"transforms",question:"Where does life become intense and alchemical?",shadow:"control or compulsion",gift:"deep regeneration"}
+],
+houses:[
+{name:"1st House",glyph:"Ⅰ",domain:"identity, body, appearance, first impressions, selfhood",room:"Mask Door",shadow:"self-consciousness or over-identification",gift:"presence and embodiment"},
+{name:"2nd House",glyph:"Ⅱ",domain:"money, resources, values, self-worth, possessions",room:"Vault",shadow:"scarcity fixation or possessiveness",gift:"grounded value and stability"},
+{name:"3rd House",glyph:"Ⅲ",domain:"speech, writing, learning, siblings, local life",room:"Whisper Hall",shadow:"mental noise or careless words",gift:"skillful communication"},
+{name:"4th House",glyph:"Ⅳ",domain:"home, family, roots, ancestry, private life",room:"Root Chamber",shadow:"old family scripts",gift:"emotional foundation"},
+{name:"5th House",glyph:"Ⅴ",domain:"creativity, romance, play, performance, children",room:"Flame Theater",shadow:"validation hunger",gift:"joyful self-expression"},
+{name:"6th House",glyph:"Ⅵ",domain:"work habits, health, service, routines, craft",room:"Ritual Desk",shadow:"overwork or perfectionism",gift:"useful devotion"},
+{name:"7th House",glyph:"Ⅶ",domain:"relationships, partnership, contracts, mirrors",room:"Mirror Room",shadow:"projection or dependency",gift:"mutuality"},
+{name:"8th House",glyph:"Ⅷ",domain:"intimacy, shared resources, grief, secrets, transformation",room:"Locked Basement",shadow:"control or fear of vulnerability",gift:"depth and regeneration"},
+{name:"9th House",glyph:"Ⅸ",domain:"belief, travel, philosophy, higher learning, meaning",room:"Sky Bridge",shadow:"dogma or escapist searching",gift:"wisdom and perspective"},
+{name:"10th House",glyph:"Ⅹ",domain:"career, reputation, public role, ambition, authority",room:"Crown Tower",shadow:"status pressure",gift:"visible mastery"},
+{name:"11th House",glyph:"Ⅺ",domain:"friends, groups, networks, hopes, future systems",room:"Signal Network",shadow:"alienation or group dependence",gift:"community vision"},
+{name:"12th House",glyph:"Ⅻ",domain:"dreams, solitude, hidden patterns, spirituality, endings",room:"Fog Chapel",shadow:"avoidance or unconscious sabotage",gift:"surrender and mystical insight"}
+],
+aspects:[
+{name:"Conjunction",glyph:"☌",dynamic:"fusion, amplification, same room",shadow:"over-identification",gift:"concentrated power"},
+{name:"Opposition",glyph:"☍",dynamic:"polarity, mirror, push-pull awareness",shadow:"projection or extremes",gift:"balance through dialogue"},
+{name:"Square",glyph:"□",dynamic:"friction, pressure, forced growth",shadow:"inner conflict",gift:"strength through integration"},
+{name:"Trine",glyph:"△",dynamic:"flow, ease, natural talent",shadow:"laziness or unconscious ease",gift:"grace and fluency"},
+{name:"Sextile",glyph:"✶",dynamic:"opportunity, cooperation, unlocked door",shadow:"unused potential",gift:"skillful collaboration"},
+{name:"Quincunx",glyph:"⚻",dynamic:"awkward adjustment, mismatched gears",shadow:"chronic discomfort",gift:"creative adaptation"}
+]};
+let state={current:null,currentAspect:null,library:"signs",trainerStep:0,score:{right:0,total:0}};
+const LS={relics:"collaxis.relics",oracle:"collaxis.oracle"};
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function fillSelect(sel,arr){sel.innerHTML=arr.map(x=>`<option>${x.name}</option>`).join("")}
+function byName(arr,name){return arr.find(x=>x.name===name)}
+function escapeHTML(s=""){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderBlock(title,body){return `<div class="block"><h4>${title}</h4><p>${body}</p></div>`}
+function modeText(p,s,h,mode){
+ const base=`${p.function} expressed through ${s.style} in the area of ${h.domain}.`;
+ const map={
+  plain:base,
+  beginner:`This placement may show someone whose ${p.name.toLowerCase()} themes move in a ${s.name} way, especially through ${h.domain}.`,
+  psychological:`Psychologically, this can describe ${p.function} seeking expression through ${s.style}, while being shaped by the life-arena of ${h.domain}.`,
+  poetic:`${p.name} becomes ${s.texture} inside the ${h.room}: a symbol of ${p.function} trying to ${s.verb}.`,
+  character:`A character with this placement may carry ${p.function} as a ${s.name}-styled force inside ${h.domain}. Their arc is learning to turn ${s.shadow} into ${s.gift}.`,
+  journal:`Where do I experience ${p.function} through ${s.style}? How does this show up in ${h.domain}?`
+ };
+ return map[mode]||base;
+}
+function interpretPlacement(p,s,h,mode="plain"){
+ return {
+  title:`${p.name} in ${s.name} in the ${h.name}`,
+  formula:`${p.name} = ${p.function}. ${s.name} = ${s.style}. ${h.name} = ${h.domain}.`,
+  meaning:modeText(p,s,h,mode),
+  behavior:`In real life, this may appear as ${p.function} becoming more ${s.style.split(",").slice(0,3).join(", ")} around ${h.domain}.`,
+  shadow:`${s.shadow}; ${p.shadow}; especially through ${h.shadow}.`,
+  gift:`${s.gift}; ${p.gift}; expressed through ${h.gift}.`,
+  symbol:`${s.texture} in the ${h.room}.`,
+  why:`Because ${p.name} describes ${p.function}. ${s.name} changes the style by making it ${s.style}. The ${h.name} places that pattern in ${h.domain}. So the reading becomes: ${p.function} expressed through ${s.style} in ${h.domain}.`,
+  question:`Practice: how would ${p.name} behave if it had to operate through ${s.name} inside the ${h.name}?`
+ };
+}
+function getForgeParts(){return [byName(DB.planets,$("#planetSelect").value),byName(DB.signs,$("#signSelect").value),byName(DB.houses,$("#houseSelect").value)]}
+function renderReading(reading){
+ $("#forgeResult").innerHTML=`<div class="result-title"><div><span class="pill">Placement Reading</span><h3>${reading.title}</h3></div><span class="pill">Collaxis</span></div>
+ ${renderBlock("Literal Scaffold",reading.formula)}
+ ${renderBlock("Interpretation",reading.meaning)}
+ ${renderBlock("Real-life Behavior",reading.behavior)}
+ ${renderBlock("Shadow",reading.shadow)}
+ ${renderBlock("Gift",reading.gift)}
+ ${renderBlock("Symbolic Image",reading.symbol)}
+ ${renderBlock("Practice Question",reading.question)}`;
+}
+function decodeForge(){const [p,s,h]=getForgeParts();state.current=interpretPlacement(p,s,h,$("#modeSelect").value);renderReading(state.current)}
+function showWhy(){if(!state.current)decodeForge();$("#whyContent").innerHTML=renderBlock("Why",state.current.why);$("#whyDialog").showModal()}
+function saveRelic(type,title,body,extra=""){const relics=JSON.parse(localStorage.getItem(LS.relics)||"[]");relics.unshift({id:crypto.randomUUID(),type,title,body,extra,date:new Date().toLocaleString()});localStorage.setItem(LS.relics,JSON.stringify(relics));renderRelics();toast("Relic saved to the archive.")}
+function renderRelics(){const relics=JSON.parse(localStorage.getItem(LS.relics)||"[]");$("#relicCount").textContent=relics.length;$("#savedList").innerHTML=relics.length?relics.map(r=>`<article class="relic"><div class="relic-head"><div><span class="pill">${r.type}</span><h4>${escapeHTML(r.title)}</h4></div><button class="btn danger" data-del="${r.id}">Delete</button></div><p>${escapeHTML(r.body)}</p>${r.extra?`<p class="mini">${escapeHTML(r.extra)}</p>`:""}<p class="mini">${r.date}</p></article>`).join(""):`<div class="card"><h3>No relics yet</h3><p>Save a placement, aspect, or practice note.</p></div>`;$$("[data-del]").forEach(b=>b.onclick=()=>{localStorage.setItem(LS.relics,JSON.stringify(relics.filter(r=>r.id!==b.dataset.del)));renderRelics();})}
+function renderLibrary(type="signs"){state.library=type;$$(".library-filter").forEach(b=>b.classList.toggle("primary",b.dataset.filter===type));$("#libraryGrid").innerHTML=DB[type].map(x=>`<article class="symbol-card"><div class="glyph">${x.glyph}</div><h4>${x.name}</h4><p>${x.style||x.function||x.domain||x.dynamic}</p><small>${x.element?`${x.element} · ${x.modality}<br>`:""}${x.verb?`Verb: ${x.verb}<br>`:""}Shadow: ${x.shadow}<br>Gift: ${x.gift}</small></article>`).join("")}
+function decodeAspect(){const a=byName(DB.planets,$("#aspectPlanetA").value), b=byName(DB.planets,$("#aspectPlanetB").value), asp=byName(DB.aspects,$("#aspectSelect").value);state.currentAspect={title:`${a.name} ${asp.name} ${b.name}`, body:`${a.name} wants ${a.function}. ${b.name} wants ${b.function}. The ${asp.name} describes ${asp.dynamic}. This may feel like the relationship between ${a.verb} and ${b.verb} moving through ${asp.dynamic}.`, why:`${a.name} = ${a.function}. ${b.name} = ${b.function}. ${asp.name} = ${asp.dynamic}. Shadow: ${asp.shadow}. Gift: ${asp.gift}.`};$("#aspectResult").innerHTML=`<div class="result-title"><div><span class="pill">Aspect Reading</span><h3>${state.currentAspect.title}</h3></div></div>${renderBlock("Meaning",state.currentAspect.body)}${renderBlock("Why",state.currentAspect.why)}${renderBlock("Growth Path",`Move from ${asp.shadow} into ${asp.gift}.`)}`}
+
+const drills=["Mercury in Capricorn in the 11th House","Moon in Aries in the 4th House","Venus in Scorpio in the 3rd House","Mars in Libra in the 10th House","Saturn in Pisces in the 5th House","Sun in Leo in the 1st House","Jupiter in Sagittarius in the 9th House"];
+function newDaily(){const d=drills[Math.floor(Math.random()*drills.length)];$("#dailyPrompt").textContent=`Today’s drill: Decode ${d}. First identify planet, sign, house, then fuse one plain sentence and one symbol.`;$("#dailyForgeBtn").dataset.drill=d}
+function parsePlacement(str){const m=str.match(/^(.+?) in (.+?) in the (.+)$/);return m?[m[1],m[2],m[3]]:null}
+function useDaily(){const p=parsePlacement($("#dailyForgeBtn").dataset.drill||drills[0]);if(!p)return;$("#planetSelect").value=p[0];$("#signSelect").value=p[1];$("#houseSelect").value=p[2];switchTab("forge");decodeForge()}
+
+function trainerReading(){const p=byName(DB.planets,$("#trainPlanet").value),s=byName(DB.signs,$("#trainSign").value),h=byName(DB.houses,$("#trainHouse").value);return interpretPlacement(p,s,h,"beginner")}
+function setTrainerStep(n){state.trainerStep=Math.max(0,Math.min(4,n));$$(".trainer-step").forEach(el=>el.classList.toggle("active",+el.dataset.step===state.trainerStep));$("#trainerProgress").style.width=((state.trainerStep+1)/5*100)+"%"}
+function revealTrainer(){const r=trainerReading();$("#trainerResult").innerHTML=`<div class="result-title"><div><span class="pill">Model Answer</span><h3>${r.title}</h3></div></div>${renderBlock("Scaffold",r.formula)}${renderBlock("Model Interpretation",r.meaning)}${renderBlock("Shadow/Gift",`Shadow: ${r.shadow}<br><br>Gift: ${r.gift}`)}${renderBlock("Symbol",r.symbol)}`}
+
+let currentCard=null;
+function newPractice(){const types=["planet","sign","house","aspect"];const type=types[Math.floor(Math.random()*types.length)];let q,ans,choices,explain;
+ if(type==="planet"){const item=DB.planets[Math.floor(Math.random()*DB.planets.length)];q=`What does ${item.name} mainly represent?`;ans=item.function.split(",")[0];choices=[ans,"career reputation","home and ancestry","fixed earth style"];explain=`${item.name} represents ${item.function}.`}
+ if(type==="sign"){const item=DB.signs[Math.floor(Math.random()*DB.signs.length)];q=`What style does ${item.name} add?`;ans=item.style.split(",").slice(0,2).join(",");choices=[ans,"hidden dreams","public career","shared money"];explain=`${item.name} adds a ${item.style} style.`}
+ if(type==="house"){const item=DB.houses[Math.floor(Math.random()*DB.houses.length)];q=`What life area does the ${item.name} describe?`;ans=item.domain.split(",").slice(0,2).join(",");choices=[ans,"planetary action","zodiac modality","aspect friction"];explain=`The ${item.name} describes ${item.domain}.`}
+ if(type==="aspect"){const item=DB.aspects[Math.floor(Math.random()*DB.aspects.length)];q=`What does a ${item.name} aspect describe?`;ans=item.dynamic;choices=[ans,"a house room","a sign element","a planet function"];explain=`${item.name} means ${item.dynamic}.`}
+ choices=[...new Set(choices)].sort(()=>Math.random()-.5);currentCard={ans,explain};$("#practiceQuestion").textContent=q;$("#practiceHint").textContent="Choose the closest answer.";$("#practiceChoices").innerHTML=choices.map(c=>`<button class="choice">${c}</button>`).join("");$$(".choice").forEach(b=>b.onclick=()=>answerPractice(b))}
+function answerPractice(btn){state.score.total++;const ok=btn.textContent===currentCard.ans;if(ok)state.score.right++;$$(".choice").forEach(b=>{b.disabled=true;if(b.textContent===currentCard.ans)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");$("#scoreText").textContent=`${state.score.right} / ${state.score.total}`;$("#practiceExplain").textContent=currentCard.explain}
+
+function switchTab(id){$$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));$$(".view").forEach(v=>v.classList.toggle("active",v.id===id));scrollTo({top:0,behavior:"smooth"})}
+
+async function oracleExpand(){const settings=JSON.parse(localStorage.getItem(LS.oracle)||"{}");if(!settings.key){toast("Add an OpenRouter key first.");return}const reading=state.current||state.currentAspect;if(!reading){toast("Generate a reading first.");return}$("#oracleOutput").textContent="Calling oracle...";try{const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${settings.key}`,"HTTP-Referer":location.href,"X-Title":"Collaxis"},body:JSON.stringify({model:settings.model||"google/gemini-flash-1.5",messages:[{role:"system",content:"You are Collaxis, an astrology interpretation tutor. Explain logic clearly. Keep it beginner friendly, symbolic, practical, and concise."},{role:"user",content:`Expand this astrology reading and show why the meaning works:\n${JSON.stringify(reading)}`}],temperature:.8})});const data=await res.json();$("#oracleOutput").textContent=data.choices?.[0]?.message?.content||data.error?.message||"No response."}catch(e){$("#oracleOutput").textContent="Oracle request failed. Check key, model, or network."}}
+
+function init(){
+ ["planetSelect","trainPlanet","aspectPlanetA","aspectPlanetB"].forEach(id=>fillSelect($("#"+id),DB.planets));
+ ["signSelect","trainSign"].forEach(id=>fillSelect($("#"+id),DB.signs));
+ ["houseSelect","trainHouse"].forEach(id=>fillSelect($("#"+id),DB.houses));
+ fillSelect($("#aspectSelect"),DB.aspects);
+ renderLibrary("signs"); decodeForge(); decodeAspect(); renderRelics(); newDaily(); newPractice(); setTrainerStep(0);
+ $$(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab)); $$("[data-jump]").forEach(b=>b.onclick=()=>switchTab(b.dataset.jump));
+ $$(".library-filter").forEach(b=>b.onclick=()=>renderLibrary(b.dataset.filter));
+ $("#forgeBtn").onclick=decodeForge; $("#whyBtn").onclick=showWhy; $("#closeWhy").onclick=()=>$("#whyDialog").close();
+ $("#saveForgeBtn").onclick=()=>{if(!state.current)decodeForge();saveRelic("Placement",state.current.title,state.current.meaning,state.current.symbol)};
+ $("#aspectBtn").onclick=decodeAspect; $("#saveAspectBtn").onclick=()=>{if(!state.currentAspect)decodeAspect();saveRelic("Aspect",state.currentAspect.title,state.currentAspect.body,state.currentAspect.why)};
+ $("#trainerBack").onclick=()=>setTrainerStep(state.trainerStep-1); $("#trainerNext").onclick=()=>setTrainerStep(state.trainerStep+1); $("#trainerReveal").onclick=revealTrainer;
+ $("#trainerSave").onclick=()=>{const r=trainerReading();saveRelic("Practice",r.title,($("#trainerSentence").value||r.meaning),$("#trainerPieces").value)};
+ $("#newCardBtn").onclick=newPractice; $("#newDailyBtn").onclick=newDaily; $("#dailyForgeBtn").onclick=useDaily;
+ $("#clearRelicsBtn").onclick=()=>{if(confirm("Clear all saved relics?")){localStorage.removeItem(LS.relics);renderRelics()}};
+ $("#saveOracleBtn").onclick=()=>{localStorage.setItem(LS.oracle,JSON.stringify({key:$("#apiKey").value.trim(),model:$("#modelName").value.trim()}));toast("Oracle settings saved locally.")};
+ $("#clearOracleBtn").onclick=()=>{localStorage.removeItem(LS.oracle);$("#apiKey").value="";toast("Oracle key cleared.")};
+ $("#oracleExpandBtn").onclick=oracleExpand;
+ const saved=JSON.parse(localStorage.getItem(LS.oracle)||"{}"); if(saved.key)$("#apiKey").value=saved.key;if(saved.model)$("#modelName").value=saved.model;
+ let deferred; window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#installBtn").hidden=false});$("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();deferred=null;$("#installBtn").hidden=true}};
+ if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+}
+init();
+</script>
+</body>
+</html>

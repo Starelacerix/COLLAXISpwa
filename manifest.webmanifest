@@ -1,0 +1,25 @@
+{
+  "name": "Collaxis",
+  "short_name": "Collaxis",
+  "description": "A soft-cute celestial astrology interpretation trainer.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#180d31",
+  "theme_color": "#7B4BFF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "ICON-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "ICON-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
